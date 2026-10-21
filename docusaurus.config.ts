@@ -49,19 +49,34 @@ const config: Config = {
               message: '检测到您正在访问正式站点，是否跳转到预览站点 ce-pre.gtemc.cn？当前网站内容大幅落后于预览网站，如果你发现缺少内容请浏览预览网站。',
               confirm: '跳转',
               cancel: '留在本站',
-              remember: '不再提示',
+              remember: '7 天不提示',
             }
             : {
               title: 'Switch to preview site',
               message: 'You are on the production site. Redirect to the preview site ce-pre.gtemc.cn? The content on this site is significantly behind the preview site — if you notice anything missing, please check the preview site.',
               confirm: 'Redirect',
               cancel: 'Stay here',
-              remember: "Don't ask again",
+              remember: "Don't ask for 7 days",
             };
         return `
       try {
-        var DISABLE_KEY = 'redirect-popup-disabled';
-        if (localStorage.getItem(DISABLE_KEY) !== 'true') {
+        var DISABLE_KEY = 'redirect-popup-disabled-until';
+        var LEGACY_KEY = 'redirect-popup-disabled';
+        var DISABLE_MS = 7 * 24 * 60 * 60 * 1000; // 7 天
+        try { localStorage.removeItem(LEGACY_KEY); } catch (_) {}
+        var getExpireAt = function () {
+          try { return parseInt(localStorage.getItem(DISABLE_KEY), 10) || 0; } catch (_) { return 0; }
+        };
+        var isDisabled = function () {
+          return Date.now() < getExpireAt();
+        };
+        var disableFor7Days = function () {
+          try { localStorage.setItem(DISABLE_KEY, String(Date.now() + DISABLE_MS)); } catch (_) {}
+        };
+        var clearDisable = function () {
+          try { localStorage.removeItem(DISABLE_KEY); } catch (_) {}
+        };
+        if (!isDisabled()) {
           var texts = ${JSON.stringify(t)};
           var showModal = function () {
             var overlay = document.createElement('div');
@@ -78,6 +93,9 @@ const config: Config = {
             label.style.cssText = 'display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:16px;cursor:pointer;';
             var checkbox = document.createElement('input');
             checkbox.type = 'checkbox';
+            checkbox.onchange = function () {
+              if (checkbox.checked) { disableFor7Days(); } else { clearDisable(); }
+            };
             label.appendChild(checkbox);
             label.appendChild(document.createTextNode(texts.remember));
             var buttonRow = document.createElement('div');
@@ -88,17 +106,12 @@ const config: Config = {
             var confirmBtn = document.createElement('button');
             confirmBtn.textContent = texts.confirm;
             confirmBtn.style.cssText = 'padding:8px 16px;border:none;border-radius:4px;background:#3578e5;color:#fff;cursor:pointer;font-size:14px;';
-            var persistIfChecked = function () {
-              if (checkbox.checked) {
-                try { localStorage.setItem(DISABLE_KEY, 'true'); } catch (_) {}
-              }
-            };
             cancelBtn.onclick = function () {
-              persistIfChecked();
+              if (checkbox.checked) { disableFor7Days(); }
               overlay.remove();
             };
             confirmBtn.onclick = function () {
-              persistIfChecked();
+              if (checkbox.checked) { disableFor7Days(); }
               window.location.replace('https://ce-pre.gtemc.cn' + window.location.pathname + window.location.search + window.location.hash);
             };
             buttonRow.appendChild(cancelBtn);
