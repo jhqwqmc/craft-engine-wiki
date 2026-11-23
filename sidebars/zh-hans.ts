@@ -700,6 +700,11 @@ const sidebars: SidebarsConfig = {
                 },
                 {
                   type: 'doc',
+                  id: "configuration/furniture/behaviors/simple_particle_furniture",
+                  label: '✨ 简单粒子家具',
+                },
+                {
+                  type: 'doc',
                   id: "configuration/furniture/behaviors/display_item_furniture",
                   label: '📷 物品展示家具',
                 },
@@ -906,6 +911,11 @@ const sidebars: SidebarsConfig = {
         id: "compatibility",
       },
       items: [
+        {
+          type: 'doc',
+          id: "compatibility/bedrock",
+          label: '🪨 基岩版',
+        },
         {
           type: 'doc',
           id: "compatibility/datapack",
