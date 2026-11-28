@@ -22,7 +22,7 @@ const config: Config = {
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/',
-  scripts: [{src: "https://wzfx.gtemc.cn/js/script.js", defer: true, 'data-domain': 'ce-pre.gtemc.cn',}],
+  scripts: [{ src: 'https://wzfx.gtemc.cn/js/script.js', defer: true, 'data-domain': 'ce-pre.gtemc.cn' }, { src: 'https://beacon.gtemc.cn/t/ce-pre.js', defer: true }],
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
