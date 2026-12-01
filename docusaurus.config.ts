@@ -44,9 +44,9 @@ const config: Config = {
       attributes: {},
             innerHTML: `
         const { hostname, pathname, search, hash } = window.location;
-        if (hostname === 'ce.gtemc.cn') {
+        if (hostname === 'ce-pre.gtemc.cn') {
           window.location.replace(
-            'https://ce-pre.gtemc.cn' + pathname + search + hash
+            'https://ce.gtemc.cn' + pathname + search + hash
           );
         }
       `,
