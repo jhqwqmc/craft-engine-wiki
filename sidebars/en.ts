@@ -564,6 +564,11 @@ const sidebars: SidebarsConfig = {
                 },
                 {
                   "type": "doc",
+                  "id": "configuration/block/behaviors/random_tick_sound_block",
+                  "label": "🔔 Random Tick Sound Block"
+                },
+                {
+                  "type": "doc",
                   "id": "configuration/block/behaviors/sapling_block",
                   "label": "🌴 Sapling Block"
                 },
@@ -1001,6 +1006,11 @@ const sidebars: SidebarsConfig = {
           type: 'doc',
           id: "addon/craft_engine_client_mod",
           label: 'CraftEngine Client Mod',
+        },
+        {
+          type: 'doc',
+          id: "addon/craft_engine_geyser_extension",
+          label: 'CraftEngine Geyser Extension',
         },
       ]
     },
